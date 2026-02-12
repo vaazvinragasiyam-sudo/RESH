@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Irshath ❤️ Reshma</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"><!-- [web:431][web:449] -->
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(145deg,#fdeee3,#f9e0d4,#fbe8ef);
+  color:#6b463a;
+  transition:background 1s ease;
+}
+.wrapper{
+  width:100%;
+  max-width:380px;
+  padding:20px;
+  text-align:center;
+}
+
+/* Headings */
+h1,.romantic-heading{
+  font-family:"Playfair Display",serif;
+  color:#b23b38;
+}
+
+/* STEP 1 – SWIPE */
+#step1{
+  transition:opacity .4s ease;
+}
+#step1.hidden{
+  opacity:0;
+  pointer-events:none;
+  height:0;
+  overflow:hidden;
+}
+#step1 p{
+  font-size:14px;
+  line-height:1.6;
+  color:#8a6154;
+}
+
+.swipe-area{
+  margin-top:22px;
+  padding:24px 18px 22px;
+  border-radius:18px;
+  background:rgba(255,255,255,0.78);
+  box-shadow:0 10px 28px rgba(0,0,0,0.12);
+}
+.names{
+  font-size:15px;
+  margin-bottom:12px;
+}
+.names span{
+  display:inline-block;
+  min-width:90px;
+}
+
+/* Walking emojis */
+.walk-line{
+  position:relative;
+  height:60px;
+  margin-top:6px;
+}
+.walker{
+  position:absolute;
+  top:14px;
+  font-size:26px;
+  transition:transform .8s ease;
+}
+.walker.left{left:16px;}
+.walker.right{right:16px;}
+
+/* Swipe track */
+.swipe-track{
+  margin-top:18px;
+  height:42px;
+  border-radius:999px;
+  background:rgba(216,180,106,0.25);
+  display:flex;
+  align-items:center;
+  padding:0 10px;
+  position:relative;
+  overflow:hidden;
+}
+.swipe-thumb{
+  width:90px;
+  height:30px;
+  border-radius:999px;
+  background:#b23b38;
+  color:#fff;
+  font-size:13px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:absolute;
+  left:8px;
+  touch-action:none;
+  user-select:none;
+}
+.swipe-hint{
+  width:100%;
+  text-align:center;
+  font-size:12px;
+  color:#8a6154;
+}
+
+/* STEP 2 – HOLD */
+#step2{
+  margin-top:10px;
+  transition:opacity .4s ease;
+  opacity:0;
+  pointer-events:none;
+  height:0;
+  overflow:hidden;
+}
+#step2.active{
+  opacity:1;
+  pointer-events:auto;
+  height:auto;
+}
+.hold-card{
+  margin-top:4px;
+  padding:24px 18px 26px;
+  border-radius:18px;
+  background:rgba(255,255,255,0.8);
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+.hold-card p{
+  font-size:14px;
+  color:#8a6154;
+}
+.hold-emoji{
+  font-size:42px;
+  margin:10px 0 6px;
+  cursor:pointer;
+  user-select:none;
+  transition:transform .15s ease, text-shadow .15s ease;
+}
+.hold-emoji.active{
+  transform:scale(1.05);
+  text-shadow:0 0 8px rgba(178,59,56,0.6);
+}
+
+/* Progress bar */
+.progress-shell{
+  width:100%;
+  height:8px;
+  border-radius:999px;
+  background:rgba(216,180,106,0.35);
+  overflow:hidden;
+  margin-top:10px;
+}
+.progress-fill{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#b23b38,#ff7b8a);
+  transition:width .1s linear;
+}
+.progress-text{
+  font-size:12px;
+  color:#8a6154;
+  margin-top:6px;
+}
+
+/* Final message */
+.final-message{
+  margin-top:16px;
+  font-size:15px;
+  color:#b23b38;
+  font-family:"Playfair Display",serif;
+  font-weight:600;
+  display:none;
+}
+.final-sub{
+  font-size:11px;
+  margin-top:6px;
+  color:#a0725d;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  width:18px;
+  height:18px;
+  background:#ff6b8b;
+  transform:rotate(45deg);
+  animation:floating 4s linear forwards;
+  opacity:0.7;
+  z-index:-1;
+}
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:#ff6b8b;
+}
+.heart::before{top:-9px;left:0;}
+.heart::after{left:-9px;top:0;}
+
+@keyframes floating{
+  0%{transform:translateY(0) rotate(45deg);opacity:.85;}
+  100%{transform:translateY(-120vh) rotate(45deg);opacity:0;}
+}
+
+/* Hug complete background */
+body.hug-locked{
+  background:radial-gradient(circle at top,#ffe7f3,#ffd6d6,#fbc6d4);
+}
+
+/* Footer */
+.footer{
+  margin-top:14px;
+  font-size:10px;
+  color:#b28a72;
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- STEP 1: Swipe -->
+  <section id="step1">
+    <h1>Irshath ❤️ Reshma</h1>
+    <p>I can’t be next to you right now, but your thumb can travel for me.</p>
+
+    <div class="swipe-area">
+      <div class="names">
+        <span>Irshath 🚶‍♂️</span>
+        <span>Reshma 🚶‍♀️</span>
+      </div>
+
+      <div class="walk-line">
+        <div class="walker left" id="walkLeft">🚶‍♂️</div>
+        <div class="walker right" id="walkRight">🚶‍♀️</div>
+      </div>
+
+      <div class="swipe-track" id="swipeTrack">
+        <div class="swipe-thumb" id="swipeThumb">Swipe ➜</div>
+        <div class="swipe-hint">Swipe right to bring us closer</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: Hold to Hug -->
+  <section id="step2">
+    <div class="hold-card">
+      <p>Now press &amp; hold to hug me. Don’t let go too fast.</p>
+
+      <div class="hold-emoji" id="holdBtn">🫂</div>
+
+      <div class="progress-shell">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-text" id="progressText">
+        Hold to fill the hug meter… 0%
+      </div>
+
+      <div class="final-message" id="finalMsg">
+        Hug Locked In ♾️💞<br>
+        Irshath ❤️ Reshma — this hug doesn’t expire.
+        <br>
+        <span style="font-size:13px; color:#8a6154;">
+          Ruhun ruhum, ruhum ruhun olsun.
+        </span>
+
+        <!-- Distance reveal AFTER hug -->
+        <div id="distanceWrap" style="margin-top:10px; font-size:13px; display:none;">
+          <span style="font-size:12px; color:#a0725d;">Actual distance right now:</span><br>
+          <span class="romantic-heading" id="distanceValue" style="font-size:18px;">
+            3174 km
+          </span>
+          <div id="distanceNote" style="font-size:11px; color:#a0725d; margin-top:4px; display:none;">
+            Bahrain → Bangalore just became 0.00 mm for this hug.
+          </div>
+        </div>
+
+        <div class="final-sub">
+          Happy Hug Day. Love from Irshath.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    Distance is temporary, this hug isn’t.
+  </div>
+</div>
+
+<!-- Sound effects -->
+<audio id="swipeSound" src="swipe.mp3" preload="auto"></audio>
+<audio id="holdSound" src="hold-loop.mp3" preload="auto" loop></audio>
+<audio id="hugSound"  src="hug-chime.mp3" preload="auto"></audio><!-- [web:474][web:520] -->
+
+<script>
+// -------- HAPTIC HELPER --------
+function vibrate(pattern){
+  if ("vibrate" in navigator) {        // [web:490][web:494]
+    navigator.vibrate(pattern);
+  }
+}
+
+// -------- STEP 1: SWIPE --------
+const swipeThumb = document.getElementById('swipeThumb');
+const swipeTrack = document.getElementById('swipeTrack');
+const walkLeft = document.getElementById('walkLeft');
+const walkRight = document.getElementById('walkRight');
+const step1 = document.getElementById('step1');
+const step2 = document.getElementById('step2');
+const swipeSound = document.getElementById('swipeSound');
+
+let startX = 0;
+let dragging = false;
+const requiredDistance = 80; // px
+
+function startDrag(x){
+  dragging = true;
+  startX = x;
+}
+
+function moveDrag(x){
+  if(!dragging) return;
+  const maxDx = swipeTrack.clientWidth - swipeThumb.clientWidth - 16;
+  const dx = Math.max(0, Math.min(x - startX, maxDx));
+  swipeThumb.style.left = 8 + dx + 'px';
+
+  const progress = Math.min(1, dx / requiredDistance);
+  walkLeft.style.transform = `translateX(${progress * 70}px)`;
+  walkRight.style.transform = `translateX(${-progress * 70}px)`;
+}
+
+function endDrag(x){
+  if(!dragging) return;
+  dragging = false;
+  const dx = x - startX;
+
+  if(dx > requiredDistance){
+    // success – almost touching
+    walkLeft.style.transform = 'translateX(95px)';
+    walkRight.style.transform = 'translateX(-95px)';
+    swipeThumb.style.left = (swipeTrack.clientWidth - swipeThumb.clientWidth - 8) + 'px';
+
+    vibrate(80); // small success tap
+    if(swipeSound){
+      swipeSound.currentTime = 0;
+      swipeSound.play().catch(()=>{});
+    }
+
+    setTimeout(()=>{
+      step1.classList.add('hidden');
+      step2.classList.add('active');
+    },800);
+  }else{
+    // reset
+    swipeThumb.style.left = '8px';
+    walkLeft.style.transform = 'translateX(0)';
+    walkRight.style.transform = 'translateX(0)';
+  }
+}
+
+// touch
+swipeThumb.addEventListener('touchstart',e=>{
+  const t = e.touches[0];
+  startDrag(t.clientX);
+});
+swipeThumb.addEventListener('touchmove',e=>{
+  const t = e.touches[0];
+  moveDrag(t.clientX);
+});
+swipeThumb.addEventListener('touchend',e=>{
+  const t = e.changedTouches[0];
+  endDrag(t.clientX);
+});
+
+// mouse (desktop testing)
+swipeThumb.addEventListener('mousedown',e=>startDrag(e.clientX));
+window.addEventListener('mousemove',e=>{
+  if(dragging) moveDrag(e.clientX);
+});
+window.addEventListener('mouseup',e=>endDrag(e.clientX));
+
+// -------- STEP 2: PRESS & HOLD --------
+const holdBtn = document.getElementById('holdBtn');
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
+const finalMsg = document.getElementById('finalMsg');
+const hugSound  = document.getElementById('hugSound');
+const holdSound = document.getElementById('holdSound');
+const distanceWrap = document.getElementById('distanceWrap');
+const distanceValue = document.getElementById('distanceValue');
+const distanceNote  = document.getElementById('distanceNote');
+
+let holdInterval = null;
+let progress = 0;
+let hugLocked = false;
+
+// distance animation: 3174 km -> 0.00 mm
+function animateDistance() {
+  const startKm = 3174;
+  const duration = 2500; // ms
+  const startTime = performance.now();
+
+  distanceWrap.style.display = 'block';
+
+  function frame(now) {
+    const t = Math.min(1, (now - startTime) / duration);
+    const eased = 1 - Math.pow(1 - t, 3); // ease-out [web:510]
+
+    const currentKm = startKm * (1 - eased);
+
+    if (t < 0.7) {
+      distanceValue.textContent = currentKm.toFixed(0) + ' km';
+    } else if (t < 1) {
+      const currentMm = (currentKm * 1000000).toFixed(2);
+      distanceValue.textContent = currentMm + ' mm';
+    } else {
+      distanceValue.textContent = '0.00 mm';
+      distanceNote.style.display = 'block';
+      return;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+}
+
+function startHold(){
+  if(hugLocked) return;
+  if(holdInterval) return;
+  holdBtn.classList.add('active');
+
+  vibrate(40); // tiny tap when she starts holding
+
+  if(holdSound){
+    holdSound.currentTime = 0;
+    holdSound.play().catch(()=>{});
+  }
+
+  holdInterval = setInterval(()=>{
+    progress = Math.min(100, progress + 2); // 2% each 100ms => 5s total [web:451][web:482]
+    progressFill.style.width = progress + '%';
+    progressText.textContent = `Hold to fill the hug meter… ${progress}%`;
+
+    if(progress >= 100){
+      clearInterval(holdInterval);
+      holdInterval = null;
+      lockHug();
+    }
+  },100);
+}
+
+function stopHoldSound(){
+  if(holdSound){
+    holdSound.pause();
+    holdSound.currentTime = 0;
+  }
+}
+
+function cancelHold(){
+  if(hugLocked) return;
+  if(holdInterval){
+    clearInterval(holdInterval);
+    holdInterval = null;
+  }
+  holdBtn.classList.remove('active');
+  stopHoldSound();
+  if(progress < 100){
+    progress = 0;
+    progressFill.style.width = '0%';
+    progressText.textContent = 'You let go too soon 😜 Try again — 0%';
+    vibrate([80,60,80]); // playful double buzz
+  }
+}
+
+function lockHug(){
+  hugLocked = true;
+  document.body.classList.add('hug-locked');
+  holdBtn.classList.remove('active');
+  stopHoldSound();
+  progressText.textContent = 'Hug complete. Don’t let go in real life.';
+  finalMsg.style.display = 'block';
+  spawnHearts();
+  animateDistance(); // distance reveal
+
+  vibrate([120,70,180]); // stronger celebration pattern
+
+  if(hugSound){
+    hugSound.currentTime = 0;
+    hugSound.play().catch(()=>{}); // [web:458][web:474]
+  }
+}
+
+// Touch events
+holdBtn.addEventListener('touchstart',e=>{
+  e.preventDefault();
+  startHold();
+});
+holdBtn.addEventListener('touchend',e=>{
+  e.preventDefault();
+  cancelHold();
+});
+
+// Mouse events
+holdBtn.addEventListener('mousedown',startHold);
+window.addEventListener('mouseup',cancelHold);
+
+// Replay by tapping final message
+finalMsg.addEventListener('click',()=>{
+  hugLocked = false;
+  progress = 0;
+  progressFill.style.width = '0%';
+  progressText.textContent = 'Hold to fill the hug meter… 0%';
+  finalMsg.style.display = 'none';
+  document.body.classList.remove('hug-locked');
+
+  // reset distance
+  distanceWrap.style.display = 'none';
+  distanceNote.style.display = 'none';
+  distanceValue.textContent = '3174 km';
+});
+
+// Floating hearts on success
+function spawnHearts(){
+  for(let i=0;i<22;i++){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.bottom = '-10px';
+    h.style.animationDuration = (3 + Math.random()*2) + 's';
+    h.style.transform = 'rotate(45deg) scale('+(0.6 + Math.random()*0.9)+')';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+}
+</script>
+</body>
+</html>
